@@ -1,4 +1,4 @@
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import {
   HiOutlineHome,
   HiOutlineViewGrid,
@@ -19,7 +19,6 @@ export function Sidebar() {
   const { isOpen } = useSidebar();
   const { t } = useTranslation();
   const { user } = useCurrentUser();
-  const location = useLocation();
 
   const navItems = [
     { to: "/", label: t("home") },

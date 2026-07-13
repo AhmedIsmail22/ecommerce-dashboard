@@ -1,1 +1,0 @@
-I need a thorough analysis of the existing code and the extraction of the SKILL.md file so that any additions or new control panel creations will implement the same design.

@@ -1,6 +1,5 @@
 import {
   createContext,
-  useContext,
   useEffect,
   useState,
   type ReactNode,
@@ -36,10 +35,4 @@ export function DarkModeProvider({ children }: { children: ReactNode }) {
       {children}
     </DarkModeContext.Provider>
   );
-}
-
-export function useDarkMode() {
-  const ctx = useContext(DarkModeContext);
-  if (!ctx) throw new Error("useDarkMode must be used within DarkModeProvider");
-  return ctx;
 }

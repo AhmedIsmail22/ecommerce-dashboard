@@ -3,7 +3,6 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 type SidebarContextValue = {
   isOpen: boolean;
   toggleSidebar: () => void;
-  closeSidebar: () => void;
 };
 
 const SidebarContext = createContext<SidebarContextValue | undefined>(
@@ -18,7 +17,6 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
       value={{
         isOpen,
         toggleSidebar: () => setIsOpen((prev) => !prev),
-        closeSidebar: () => setIsOpen(false),
       }}
     >
       {children}
