@@ -1,14 +1,16 @@
 import { NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useSidebar } from "@/context/SidebarContext";
-
-const navItems = [
-  { to: "/", label: "الرئيسية" },
-  { to: "/categories", label: "الفئات" },
-  { to: "/settings", label: "الإعدادات" },
-];
 
 export function Sidebar() {
   const { isOpen } = useSidebar();
+  const { t } = useTranslation();
+
+  const navItems = [
+    { to: "/", label: t("home") },
+    { to: "/categories", label: t("categories") },
+    { to: "/settings", label: t("settings") },
+  ];
 
   return (
     <aside

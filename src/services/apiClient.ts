@@ -13,16 +13,16 @@ export const apiClient = axios.create({
     : `${import.meta.env.VITE_API_BASE_URL}/v1/api/admin`,
   headers: {
     "Content-Type": "application/json",
-    "Accept-Language": localStorage.getItem("languageSelected") || "en",
   },
 });
 
-// Attach the auth token (if present) to every outgoing request.
+// Attach the auth token and fresh Accept-Language on every outgoing request.
 apiClient.interceptors.request.use((config) => {
   const token = localStorage.getItem("accessToken");
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
+  config.headers["Accept-Language"] = localStorage.getItem("language") || "ar";
   return config;
 });
 
