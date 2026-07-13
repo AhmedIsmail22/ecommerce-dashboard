@@ -1,5 +1,6 @@
 import { useRef, useState, type DragEvent } from "react";
 import { HiOutlinePhotograph, HiX } from "react-icons/hi";
+import { useTranslation } from "react-i18next";
 
 type ImageUploaderProps = {
   value?: File | null;
@@ -16,6 +17,9 @@ export function ImageUploader({
 }: ImageUploaderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
+  const { t, i18n } = useTranslation();
+
+  const isRtl = i18n.language === "ar"; 
 
   const previewUrl = value ? URL.createObjectURL(value) : existingImageUrl;
 
@@ -36,17 +40,19 @@ export function ImageUploader({
         }}
         onDragLeave={() => setIsDragging(false)}
         onDrop={handleDrop}
+        dir={isRtl ? "rtl" : "ltr"}
         className={`relative flex h-40 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed transition-colors ${
           isDragging
             ? "border-brand-500 bg-brand-50 dark:bg-brand-500/10"
             : "border-slate-300 hover:border-brand-400 dark:border-slate-700"
-        }`}
+        }`
+        }
       >
         {previewUrl ? (
           <>
             <img
               src={previewUrl}
-              alt="معاينة الصورة"
+              alt={t("imagePreview")}
               className="h-full w-full rounded-xl object-cover"
             />
             <button
@@ -56,7 +62,7 @@ export function ImageUploader({
                 onChange(undefined);
               }}
               className="absolute end-2 top-2 rounded-full bg-slate-900/70 p-1 text-white hover:bg-slate-900"
-              aria-label="إزالة الصورة"
+              aria-label={t("removeImage")}
             >
               <HiX size={16} />
             </button>
@@ -65,9 +71,9 @@ export function ImageUploader({
           <>
             <HiOutlinePhotograph size={32} className="text-slate-400" />
             <p className="text-sm text-slate-500 dark:text-slate-400">
-              اسحب الصورة هنا أو اضغط للاختيار
+             {t("drag_the_image_here_or_tap_to_select")}
             </p>
-            <p className="text-xs text-slate-400">jpg, png, webp — أقل من 2MB</p>
+            <p className="text-xs text-slate-400">jpg, png, webp — {t("below")} 2MB</p>
           </>
         )}
       </div>

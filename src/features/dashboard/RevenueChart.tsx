@@ -15,7 +15,7 @@ export function RevenueChart({
   data: DashboardStats["revenueByMonth"];
 }) {
   return (
-    <div className="h-72 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+    <div className="h-72 rounded-3xl border border-slate-100 bg-white p-6 shadow-md">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data}>
           <CartesianGrid strokeDasharray="3 3" className="stroke-slate-200 dark:stroke-slate-700" />
@@ -25,7 +25,7 @@ export function RevenueChart({
           <Line
             type="monotone"
             dataKey="revenue"
-            stroke="#3b6fe0"
+            stroke="#2596be"
             strokeWidth={2}
             dot={false}
           />

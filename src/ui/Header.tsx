@@ -1,34 +1,35 @@
-import { HiOutlineMenu, HiOutlineMoon, HiOutlineSun } from "react-icons/hi";
+import { useLocation } from "react-router-dom";
+import { FiLayout } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
-import { useDarkMode } from "@/context/DarkModeContext";
 import { useSidebar } from "@/context/SidebarContext";
 import { SettingsPopover } from "./SettingsPopover";
 
+const pageTitles: Record<string, string> = {
+  "/": "home",
+  "/categories": "categories",
+  "/settings": "settings",
+};
+
 export function Header() {
   const { toggleSidebar } = useSidebar();
-  const { isDarkMode, toggleDarkMode } = useDarkMode();
   const { t } = useTranslation();
+  const location = useLocation();
+  const pageTitle = t(pageTitles[location.pathname] ?? "dashboard");
 
   return (
-    <header className="col-start-1 row-start-1 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900 md:col-start-2">
-      <button
-        onClick={toggleSidebar}
-        className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-        aria-label={t("toggleSidebar")}
-      >
-        <HiOutlineMenu size={20} />
-      </button>
-
+    <header className="col-start-1 row-start-1 flex items-center justify-between bg-brand-canvas px-6 py-4 md:col-start-2">
       <div className="flex items-center gap-2">
+        <span className="text-base font-semibold text-slate-700">{pageTitle}</span>
         <button
-          onClick={toggleDarkMode}
-          className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-          aria-label={t("toggleDarkMode")}
+          onClick={toggleSidebar}
+          className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100"
+          aria-label={t("toggleSidebar")}
         >
-          {isDarkMode ? <HiOutlineSun size={20} /> : <HiOutlineMoon size={20} />}
+          <FiLayout size={16} />
         </button>
-        <SettingsPopover />
       </div>
+
+      <SettingsPopover />
     </header>
   );
 }

@@ -6,12 +6,11 @@ export default {
     extend: {
       colors: {
         brand: {
-          50: "#eef4ff",
-          100: "#d9e6ff",
-          400: "#5b8def",
-          500: "#3b6fe0",
-          600: "#2c56c4",
-          700: "#22439a",
+          dark: "#052e20",     
+          primary: "#007a48",  
+          vibrant: "#10b981",  
+          light: "#007a481a",  
+          canvas: "#f9fbfb",   
         },
       },
     },

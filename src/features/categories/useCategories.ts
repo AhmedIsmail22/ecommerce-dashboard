@@ -6,7 +6,10 @@ export function useCategories(params: CategoryListParams) {
   const { data, isLoading, isFetching, isError, error } = useQuery({
     queryKey: ["categories", params],
     queryFn: () => fetchCategories(params),
-    placeholderData: (previous) => previous, // keep table stable while paginating
+    placeholderData: (previous) => previous,
+    
+    staleTime: 15 * 60 * 1000, // البيانات تظل "Fresh" لمدة 15 دقيقة وبالتالي لن يتنادى السيرفر نهائياً عند تغيير اللغة
+    gcTime: 20 * 60 * 1000,    // الاحتفاظ بالكاش في الذاكرة الميتة
   });
 
   return {

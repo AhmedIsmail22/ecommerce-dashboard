@@ -17,17 +17,19 @@ import { FormRow } from "@/components/FormRow";
 import { ImageUploader } from "@/components/ImageUploader";
 import { Button } from "@/components/Button";
 import { Spinner } from "@/components/Spinner";
+import { useTranslation } from "react-i18next";
 
 export function CategoryForm() {
   const { id } = useParams();
   const isEdit = Boolean(id);
   const navigate = useNavigate();
   const [activeLocale, setActiveLocale] = useState<"en" | "ar">("en");
+  const { t } = useTranslation();
 
   const { category, isLoading } = useCategory(isEdit ? Number(id) : undefined);
   const createMutation = useCreateCategory();
   const updateMutation = useUpdateCategory(Number(id));
-
+  
   const {
     control,
     register,
@@ -42,10 +44,10 @@ export function CategoryForm() {
     if (category) {
       reset({
         name_en:
-          category.translations?.find((t) => t.locale === "en")?.name ??
+          category.translations?.find((tr) => tr.locale === "en")?.name ??
           category.name,
         name_ar:
-          category.translations?.find((t) => t.locale === "ar")?.name ?? "",
+          category.translations?.find((tr) => tr.locale === "ar")?.name ?? "",
       });
     }
   }, [category, reset]);
@@ -69,11 +71,11 @@ export function CategoryForm() {
         className="flex w-fit items-center gap-1.5 text-sm text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
       >
         <HiArrowRight size={16} />
-        رجوع للفئات
+        {t("backToCategories")}
       </button>
 
       <h1 className="text-2xl font-semibold">
-        {isEdit ? "تعديل الفئة" : "فئة جديدة"}
+        {isEdit ? t("editCategory") : t("newCategory")}
       </h1>
 
       <form
@@ -99,7 +101,7 @@ export function CategoryForm() {
         </div>
 
         <div className={activeLocale === "en" ? "block" : "hidden"}>
-          <FormRow label="اسم الفئة (بالإنجليزية)" htmlFor="name_en" error={errors.name_en?.message}>
+          <FormRow label={t("categoryNameEn")} htmlFor="name_en" error={errors.name_en?.message}>
             <input
               id="name_en"
               dir="ltr"
@@ -110,7 +112,7 @@ export function CategoryForm() {
         </div>
 
         <div className={activeLocale === "ar" ? "block" : "hidden"}>
-          <FormRow label="اسم الفئة (بالعربية)" htmlFor="name_ar" error={errors.name_ar?.message}>
+          <FormRow label={t("categoryNameAr")} htmlFor="name_ar" error={errors.name_ar?.message}>
             <input
               id="name_ar"
               dir="rtl"
@@ -121,7 +123,7 @@ export function CategoryForm() {
         </div>
 
         <div className="mb-6 mt-2">
-          <label className="mb-1.5 block text-sm font-medium">صورة الفئة</label>
+          <label className="mb-1.5 block text-sm font-medium">{t("categoryImage")}</label>
           <Controller
             control={control}
             name="image"
@@ -142,10 +144,10 @@ export function CategoryForm() {
             variant="secondary"
             onClick={() => navigate("/categories")}
           >
-            إلغاء
+            {t("cancel")}
           </Button>
           <Button type="submit" disabled={isSaving}>
-            {isSaving ? "جارٍ الحفظ..." : "حفظ"}
+            {isSaving ? t("saving") : t("save")}
           </Button>
         </div>
       </form>

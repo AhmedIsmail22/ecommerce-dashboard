@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Button } from "./Button";
 
 type ConfirmDialogProps = {
@@ -14,11 +15,14 @@ export function ConfirmDialog({
   open,
   title,
   description,
-  confirmLabel = "تأكيد",
+  confirmLabel,
   isConfirming,
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
+  const { t } = useTranslation();
+  const label = confirmLabel ?? t("confirm");
+
   if (!open) return null;
 
   return (
@@ -40,10 +44,10 @@ export function ConfirmDialog({
         )}
         <div className="mt-6 flex justify-end gap-3">
           <Button variant="secondary" onClick={onCancel} disabled={isConfirming}>
-            إلغاء
+            {t("cancel")}
           </Button>
           <Button variant="danger" onClick={onConfirm} disabled={isConfirming}>
-            {isConfirming ? "جارٍ الحذف..." : confirmLabel}
+            {isConfirming ? t("deleting") : label}
           </Button>
         </div>
       </div>

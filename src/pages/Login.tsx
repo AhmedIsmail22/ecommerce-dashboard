@@ -1,12 +1,12 @@
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema, type LoginFormValues } from "@/features/auth/authSchema";
 import { useLogin } from "@/features/auth/useLogin";
-import { FormRow } from "@/components/FormRow";
-import { Button } from "@/components/Button";
 
 export function Login() {
   const { login, isPending } = useLogin();
+  const { i18n, t } = useTranslation();
   const {
     register,
     handleSubmit,
@@ -15,30 +15,92 @@ export function Login() {
 
   const onSubmit = (values: LoginFormValues) => login(values);
 
+  const changeLanguage = (lng: string) => {
+    i18n.changeLanguage(lng);
+    localStorage.setItem("language", lng);
+  };
+
+  const isRtl = i18n.language === "ar"; 
+
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
-      <div className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-        <h1 className="mb-6 text-xl font-semibold">تسجيل الدخول</h1>
-        <form onSubmit={handleSubmit(onSubmit)} noValidate>
-          <FormRow label="البريد الإلكتروني" htmlFor="email" error={errors.email?.message}>
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-brand-dark p-4">
+      <div className="pointer-events-none absolute -start-20 -top-20 h-72 w-72 rounded-full bg-brand-primary/20 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-20 -end-20 h-72 w-72 rounded-full bg-brand-primary/20 blur-3xl" />
+
+      <div dir = {isRtl ? "rtl" : "ltr"} className="absolute start-6 top-6 z-10">
+        <div className="flex overflow-hidden rounded-full border border-white/20  bg-white/10 backdrop-blur-sm">
+          <button
+            onClick={() => changeLanguage("ar")}
+            className={`px-4 py-2 text-sm font-medium transition-colors ${
+              i18n.language === "ar"
+                ? "bg-brand-primary text-white"
+                : "text-white/70 hover:text-white"
+            }`}
+          >
+            العربية
+          </button>
+          <button
+            onClick={() => changeLanguage("en")}
+            className={`px-4 py-2 text-sm font-medium transition-colors ${
+              i18n.language === "en"
+                ? "bg-brand-primary text-white"
+                : "text-white/70 hover:text-white"
+            }`}
+          >
+            English
+          </button>
+        </div>
+      </div>
+
+      <div className="relative z-10 w-full max-w-xl rounded-3xl border border-white/10 bg-white/10 p-8 shadow-2xl backdrop-blur-xl">
+        <h1 className="mb-6 text-center text-2xl font-bold text-white">
+          {t("login")}
+        </h1>
+
+        <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
+          <div>
+            <label
+              htmlFor="email"
+              className="mb-1.5 block text-sm font-medium text-white/80"
+            >
+             {t("email")}
+            </label>
             <input
               id="email"
               type="email"
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+              className="w-full rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-sm text-white placeholder-white/40 outline-none transition-colors focus:border-brand-primary focus:ring-1 focus:ring-brand-primary"
               {...register("email")}
             />
-          </FormRow>
-          <FormRow label="كلمة المرور" htmlFor="password" error={errors.password?.message}>
+            {errors.email?.message && (
+              <p className="mt-1 text-xs text-red-400">{errors.email.message}</p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="password"
+              className="mb-1.5 block text-sm font-medium text-white/80"
+            >
+             {t("password")}
+            </label>
             <input
               id="password"
               type="password"
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+              className="w-full rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-sm text-white placeholder-white/40 outline-none transition-colors focus:border-brand-primary focus:ring-1 focus:ring-brand-primary"
               {...register("password")}
             />
-          </FormRow>
-          <Button type="submit" disabled={isPending} className="w-full">
-            {isPending ? "جارٍ الدخول..." : "دخول"}
-          </Button>
+            {errors.password?.message && (
+              <p className="mt-1 text-xs text-red-400">{errors.password.message}</p>
+            )}
+          </div>
+
+          <button
+            type="submit"
+            disabled={isPending}
+            className="mt-2 w-full rounded-xl bg-brand-primary py-3 text-sm font-semibold text-white transition-all hover:bg-brand-primary/90 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {isPending ? t("loggingIn") : t("login")}
+          </button>
         </form>
       </div>
     </div>

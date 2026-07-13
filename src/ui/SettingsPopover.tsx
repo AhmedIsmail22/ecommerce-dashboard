@@ -2,25 +2,24 @@ import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { FiSettings } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
-import { useQueryClient } from "@tanstack/react-query";
 
 export function SettingsPopover() {
   const [isOpen, setIsOpen] = useState(false);
   const { i18n, t } = useTranslation();
   const popoverRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
-  const queryClient = useQueryClient();
 
   const togglePopover = () => setIsOpen((prev) => !prev);
 
   const changeLanguage = (lng: string) => {
     localStorage.setItem("language", lng);
     i18n.changeLanguage(lng);
-    queryClient.invalidateQueries();
+    setIsOpen(false);
   };
 
   const handleLogout = () => {
     localStorage.removeItem("accessToken");
+    setIsOpen(false);
     navigate("/login");
   };
 
@@ -60,7 +59,7 @@ export function SettingsPopover() {
                 onClick={() => changeLanguage("en")}
                 className={`flex-1 rounded-full py-2 text-sm font-medium transition-colors ${
                   i18n.language === "en"
-                    ? "bg-emerald-500 text-white"
+                    ? "bg-brand-primary text-white"
                     : "text-slate-600 hover:text-slate-800 dark:text-slate-300 dark:hover:text-white"
                 }`}
               >
@@ -70,7 +69,7 @@ export function SettingsPopover() {
                 onClick={() => changeLanguage("ar")}
                 className={`flex-1 rounded-full py-2 text-sm font-medium transition-colors ${
                   i18n.language === "ar"
-                    ? "bg-emerald-500 text-white"
+                    ? "bg-brand-primary text-white"
                     : "text-slate-600 hover:text-slate-800 dark:text-slate-300 dark:hover:text-white"
                 }`}
               >
