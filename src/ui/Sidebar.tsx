@@ -2,6 +2,7 @@ import { NavLink } from "react-router-dom";
 import {
   HiOutlineHome,
   HiOutlineViewGrid,
+  HiOutlineShoppingBag,
   HiOutlineCog,
 } from "react-icons/hi";
 import { useTranslation } from "react-i18next";
@@ -12,6 +13,7 @@ import { useCurrentUser } from "@/features/auth/useCurrentUser";
 const menuIcons: Record<string, React.ReactNode> = {
   "/": <HiOutlineHome size={20} />,
   "/categories": <HiOutlineViewGrid size={20} />,
+  "/products": <HiOutlineShoppingBag size={20} />,
   "/settings": <HiOutlineCog size={20} />,
 };
 
@@ -23,6 +25,7 @@ export function Sidebar() {
   const navItems = [
     { to: "/", label: t("home") },
     { to: "/categories", label: t("categories") },
+    { to: "/products", label: t("products") },
     { to: "/settings", label: t("settings") },
   ];
 

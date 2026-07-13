@@ -7,6 +7,7 @@ import { Login } from "@/pages/Login";
 import { PageNotFound } from "@/pages/PageNotFound";
 import { Categories } from "@/pages/Categories";
 import { CategoryForm } from "@/pages/CategoryForm";
+import { Products } from "@/pages/Products";
 
 export function App() {
   return (
@@ -26,6 +27,7 @@ export function App() {
           <Route path="categories" element={<Categories />} />
           <Route path="categories/new" element={<CategoryForm />} />
           <Route path="categories/:id/edit" element={<CategoryForm />} />
+          <Route path="products" element={<Products />} />
         </Route>
 
         <Route path="404" element={<PageNotFound />} />
