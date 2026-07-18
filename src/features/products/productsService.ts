@@ -80,8 +80,7 @@ function buildProductFormData(values: ProductFormValues) {
 export async function createProduct(values: ProductFormValues) {
   const { data } = await apiClient.post<ApiItemResponse<Product>>(
     "/products",
-    buildProductFormData(values),
-    { headers: { "Content-Type": "multipart/form-data" } }
+    buildProductFormData(values)
   );
   return data.data;
 }

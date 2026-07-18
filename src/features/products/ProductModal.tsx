@@ -62,21 +62,18 @@ export function ProductModal({ open, product, onClose }: ProductModalProps) {
   const deleteVariantMutation = useDeleteVariant(product?.id ?? 0);
 
   useEffect(() => {
-    if (open && fullProduct) {
-      setNameEn(fullProduct.translations?.find((tr) => tr.locale === "en")?.name ?? "");
-      setNameAr(fullProduct.translations?.find((tr) => tr.locale === "ar")?.name ?? "");
-      setDescEn(fullProduct.translations?.find((tr) => tr.locale === "en")?.description ?? "");
-      setDescAr(fullProduct.translations?.find((tr) => tr.locale === "ar")?.description ?? "");
-      setPrice(Number(fullProduct.base_price) || 0);
-      
-      // لن يظهر خطأ هنا الآن بعد تعريف الدالة في الأعلى 👇
-      setSelectedCategoryId(fullProduct.category_id ?? null);
-      
-      setStatus(fullProduct.is_active ? "active" : "inactive");
-      setExistingImages(fullProduct.images ? [fullProduct.images] : []);
-      setNewImages([]);
-    }
-  }, [open, fullProduct]);
+  if (open && fullProduct) {
+    setNameEn(fullProduct.translations?.find((tr) => tr.locale === "en")?.name ?? "");
+    setNameAr(fullProduct.translations?.find((tr) => tr.locale === "ar")?.name ?? "");
+    setDescEn(fullProduct.translations?.find((tr) => tr.locale === "en")?.description ?? "");
+    setDescAr(fullProduct.translations?.find((tr) => tr.locale === "ar")?.description ?? "");
+    setPrice(Number(fullProduct.base_price) || 0);
+    setSelectedCategoryId(fullProduct.category_id ?? null);
+    setStatus(fullProduct.is_active ? "active" : "inactive");
+    setExistingImages(fullProduct.images ?? []); // ← التعديل هنا
+    setNewImages([]);
+  }
+}, [open, fullProduct]);
 
   useEffect(() => {
     if (open && !isEdit) {
@@ -110,8 +107,11 @@ export function ProductModal({ open, product, onClose }: ProductModalProps) {
 
   function handleNewImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const files = e.target.files;
-    if (files) setNewImages((prev) => [...prev, ...Array.from(files)]);
-    console.log("Image Is Upload : ", newImages);
+    if (files) {
+      const arr = Array.from(files);
+      console.log("Files selected:", arr);
+      setNewImages((prev) => [...prev, ...arr]);
+    }
     e.target.value = "";
   }
 
