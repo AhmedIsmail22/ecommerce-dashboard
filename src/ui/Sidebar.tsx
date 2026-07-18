@@ -4,6 +4,8 @@ import {
   HiOutlineViewGrid,
   HiOutlineShoppingBag,
   HiOutlineCog,
+  HiOutlineTag,
+  HiOutlinePhotograph,
 } from "react-icons/hi";
 import { useTranslation } from "react-i18next";
 import * as Tooltip from "@radix-ui/react-tooltip";
@@ -14,6 +16,8 @@ const menuIcons: Record<string, React.ReactNode> = {
   "/": <HiOutlineHome size={20} />,
   "/categories": <HiOutlineViewGrid size={20} />,
   "/products": <HiOutlineShoppingBag size={20} />,
+  "/attributes": <HiOutlineTag size={20} />,
+  "/banners": <HiOutlinePhotograph size={20} />,
   "/settings": <HiOutlineCog size={20} />,
 };
 
@@ -26,6 +30,8 @@ export function Sidebar() {
     { to: "/", label: t("home") },
     { to: "/categories", label: t("categories") },
     { to: "/products", label: t("products") },
+    { to: "/attributes", label: t("attributes") },
+    { to: "/banners", label: t("banners") },
     { to: "/settings", label: t("settings") },
   ];
 
@@ -43,7 +49,8 @@ export function Sidebar() {
           }`}
         >
           <span className="text-lg font-bold tracking-wide text-white">
-            <img src="/icon.svg" alt={t("logo")} className="h-6 w-12xl text-white" />
+            <img src="/favicon.svg" alt={t("logo")} className="h-6 w-12xl text-white" />
+            <strong>{t("appName")}</strong>
         </span>
         </div>
 

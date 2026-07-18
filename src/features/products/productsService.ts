@@ -13,7 +13,7 @@ export type ProductFormValues = {
   description_en?: string;
   description_ar?: string;
   price: number;
-  category_ids: number[];
+  category_id: number | null; // 1. تعديل الحقل هنا ليكون معرّف رقمي فردي مباشرة
   images: File[];
   existing_image_ids?: number[];
   status: "active" | "inactive";
@@ -55,10 +55,17 @@ function buildProductFormData(values: ProductFormValues) {
     formData.append("translations[1][description]", values.description_ar);
   }
   formData.append("price", String(values.price));
-  formData.append("status", values.status);
-  values.category_ids.forEach((id) => {
-    formData.append("category_ids[]", String(id));
-  });
+  
+  // ملحوظة: إذا كان الباك-إند يستقبل حالة النشاط كـ Boolean (بناءً على response: is_active)
+  // يمكنك تمريرها كـ 1 أو 0، أو تركها string "active" إذا كان الـ Controller يتعامل معها كذلك.
+  // هنا قمت بتحويلها لـ 1 و 0 لتتوافق مع الـ is_active المتوقع في لارافل عادةً:
+  formData.append("is_active", values.status === "active" ? "1" : "0");
+  
+  // 2. إرسال الـ category_id الفردي بشكل صحيح بعد تعريفه في الـ Type فوق
+  if (values.category_id !== null) {
+    formData.append("category_id", String(values.category_id));
+  }
+  
   values.images.forEach((file) => {
     formData.append("images[]", file);
   });
@@ -125,7 +132,7 @@ export async function createProductVariant(
   formData.append("sku", values.sku);
   formData.append("price", String(values.price));
   formData.append("stock", String(values.stock));
-  formData.append("status", values.status);
+  formData.append("is_active", values.status === "active" ? "1" : "0");
 
   const { data } = await apiClient.post<ApiItemResponse<ProductVariant>>(
     `/products/${productId}/variants`,
@@ -148,7 +155,7 @@ export async function updateProductVariant(
   formData.append("sku", values.sku);
   formData.append("price", String(values.price));
   formData.append("stock", String(values.stock));
-  formData.append("status", values.status);
+  formData.append("is_active", values.status === "active" ? "1" : "0");
   formData.append("_method", "PUT");
 
   const { data } = await apiClient.post<ApiItemResponse<ProductVariant>>(

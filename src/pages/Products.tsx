@@ -163,6 +163,7 @@ export function Products() {
                 {products.map((product) => {
                   const totalStock = getTotalStock(product);
                   const variantCount = product.variants?.length ?? 0;
+                  const safeImages = Array.isArray(product.images) ? product.images : [];
                   return (
                     <tr
                       key={product.id}
@@ -179,16 +180,16 @@ export function Products() {
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex -space-x-2">
-                          {Array.isArray(product.images) &&
-                            product.images.slice(0, 3).map((img) => (
+                          {safeImages.length > 0 ? (
+                            safeImages.slice(0, 3).map((img) => (
                               <img
                                 key={img.id}
                                 src={img.url}
                                 alt=""
                                 className="h-10 w-10 rounded-full border-2 border-white object-cover"
                               />
-                            ))}
-                          {(!Array.isArray(product.images) || product.images.length === 0) && (
+                            ))
+                          ) : (
                             <div className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-300">
                               <HiOutlineSearch size={16} />
                             </div>

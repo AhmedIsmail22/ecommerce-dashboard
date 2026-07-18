@@ -37,7 +37,7 @@ export function ProductModal({ open, product, onClose }: ProductModalProps) {
   const [descEn, setDescEn] = useState("");
   const [descAr, setDescAr] = useState("");
   const [price, setPrice] = useState<number>(0);
-  const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
+  const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null);
   const [status, setStatus] = useState<"active" | "inactive">("active");
   const [newImages, setNewImages] = useState<File[]>([]);
   const [existingImages, setExistingImages] = useState<
@@ -67,10 +67,13 @@ export function ProductModal({ open, product, onClose }: ProductModalProps) {
       setNameAr(fullProduct.translations?.find((tr) => tr.locale === "ar")?.name ?? "");
       setDescEn(fullProduct.translations?.find((tr) => tr.locale === "en")?.description ?? "");
       setDescAr(fullProduct.translations?.find((tr) => tr.locale === "ar")?.description ?? "");
-      setPrice(fullProduct.base_price);
-      setSelectedCategoryIds(fullProduct.categories?.map((c) => c.id) ?? []);
-      setStatus(fullProduct.status);
-      setExistingImages(fullProduct.images ?? []);
+      setPrice(Number(fullProduct.base_price) || 0);
+      
+      // لن يظهر خطأ هنا الآن بعد تعريف الدالة في الأعلى 👇
+      setSelectedCategoryId(fullProduct.category_id ?? null);
+      
+      setStatus(fullProduct.is_active ? "active" : "inactive");
+      setExistingImages(fullProduct.images ? [fullProduct.images] : []);
       setNewImages([]);
     }
   }, [open, fullProduct]);
@@ -82,7 +85,7 @@ export function ProductModal({ open, product, onClose }: ProductModalProps) {
       setDescEn("");
       setDescAr("");
       setPrice(0);
-      setSelectedCategoryIds([]);
+      setSelectedCategoryId([]);
       setStatus("active");
       setNewImages([]);
       setExistingImages([]);
@@ -99,14 +102,16 @@ export function ProductModal({ open, product, onClose }: ProductModalProps) {
   ];
 
   function toggleCategory(id: number) {
-    setSelectedCategoryIds((prev) =>
-      prev.includes(id) ? prev.filter((c) => c !== id) : [...prev, id]
-    );
+    setSelectedCategoryId(id);
+    // setSelectedCategoryId((prev) =>
+    //   prev.includes(id) ? prev.filter((c) => c !== id) : [...prev, id]
+    // );
   }
 
   function handleNewImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const files = e.target.files;
     if (files) setNewImages((prev) => [...prev, ...Array.from(files)]);
+    console.log("Image Is Upload : ", newImages);
     e.target.value = "";
   }
 
@@ -160,23 +165,24 @@ export function ProductModal({ open, product, onClose }: ProductModalProps) {
   }
 
   function handleSubmit() {
-    const values: ProductFormValues = {
-      name_en: nameEn,
-      name_ar: nameAr,
-      description_en: descEn,
-      description_ar: descAr,
-      price,
-      category_ids: selectedCategoryIds,
-      images: newImages,
-      existing_image_ids: existingImages.map((img) => img.id),
-      status,
-    };
-    if (isEdit) {
-      updateMutation.mutate(values, { onSuccess: onClose });
-    } else {
-      createMutation.mutate(values, { onSuccess: onClose });
-    }
+  const values: ProductFormValues & { category_id?: number | null; is_active?: boolean } = {
+    name_en: nameEn,
+    name_ar: nameAr,
+    description_en: descEn,
+    description_ar: descAr,
+    price,
+    category_id: selectedCategoryId, // إرسال المعرّف الفردي هنا
+    images: newImages,
+    existing_image_ids: existingImages.map((img) => img.id).filter(Boolean) as number[],
+    is_active: status === "active", // إذا كان الـ API يتوقع is_active بدلاً من status
+  };
+  
+  if (isEdit) {
+    updateMutation.mutate(values, { onSuccess: onClose });
+  } else {
+    createMutation.mutate(values, { onSuccess: onClose });
   }
+}
 
   const inputClass =
     "w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-brand-primary focus:ring-1 focus:ring-brand-primary";
@@ -325,7 +331,7 @@ export function ProductModal({ open, product, onClose }: ProductModalProps) {
                     const catName =
                       cat.translations?.find((tr) => tr.locale === (isRtl ? "ar" : "en"))
                         ?.name ?? cat.name;
-                    const isSelected = selectedCategoryIds.includes(cat.id);
+                    const isSelected = selectedCategoryId == cat.id;
                     return (
                       <button
                         key={cat.id}

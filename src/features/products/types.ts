@@ -24,7 +24,7 @@ export type Product = {
   stock: number;
   status: "active" | "inactive";
   images: { id: number; url: string; sort_order: number }[];
-  categories: { id: number; name: string }[];
+  category: { id: number; name: string }[];
   variants?: ProductVariant[];
   translations?: ProductTranslation[];
 };
